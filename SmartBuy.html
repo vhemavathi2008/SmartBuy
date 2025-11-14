@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartBuy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f2f2;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            background: #232f3e;
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff9900;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 30px;
+            display: none;
+        }
+        section.active {
+            display: block;
+        }
+
+        /* FORM STYLING */
+        .form-box {
+            background: white;
+            padding: 20px;
+            max-width: 350px;
+            border-radius: 10px;
+            margin: auto;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            background: #ff9900;
+            padding: 12px;
+            margin-top: 10px;
+            width: 100%;
+            border: none;
+            color: black;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        /* PRODUCT CARDS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .list-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-shadow: 0 0 5px gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#" onclick="show('home')">Home</a>
+    <a href="#" onclick="show('products')">Products</a>
+    <a href="#" onclick="show('register')">Register</a>
+    <a href="#" onclick="show('login')">Login</a>
+    <a href="#" onclick="show('orders')">Orders</a>
+    <a href="#" onclick="show('wishlist')">Wishlist</a>
+    <a href="#" onclick="show('reviews')">Reviews</a>
+    <a href="#" onclick="show('support')">Customer Care</a>
+    <a href="#" onclick="show('report')">Report</a>
+    <a href="#" onclick="show('about')">About Us</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+    <h1>Welcome to My Shop</h1>
+    <p>Best Shopping Website</p>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+    <h2>Products</h2>
+    <div class="products">
+
+        <div class="card">
+            <img src="\Users\hemav\HTML\smart phone.jpg">
+            <h3>Smartphone</h3>
+            <p>₹14,999</p>
+        </div>
+
+        <div class="card">
+            <img src="C:\Users\hemav\HTML\headphone.jpg">
+            <h3>Headphones</h3>
+            <p>₹1,299</p>
+        </div>
+
+        <div class="card">
+            <img src="C:\Users\hemav\HTML\laptop.jpg">
+            <h3>Laptop</h3>
+            <p>₹46,999</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register">
+    <h2>User Registration</h2>
+    <div class="form-box">
+        <input type="text" id="regName" placeholder="Full Name">
+        <input type="email" id="regEmail" placeholder="Email">
+        <input type="password" id="regPass" placeholder="Password">
+        <button onclick="register()">Register</button>
+        <p id="regMsg"></p>
+    </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+    <h2>User Login</h2>
+    <div class="form-box">
+        <input type="email" id="logEmail" placeholder="Email">
+        <input type="password" id="logPass" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="logMsg"></p>
+    </div>
+</section>
+
+<!-- ORDERS -->
+<section id="orders">
+    <h2>Your Orders</h2>
+
+    <div class="list-item">Order 1: Smartphone - Delivered</div>
+    <div class="list-item">Order 2: Headphones - Shipped</div>
+</section>
+
+<!-- WISHLIST -->
+<section id="wishlist">
+    <h2>Your Wishlist</h2>
+    <div class="list-item">Laptop - ₹46,999</div>
+    <div class="list-item">Smartwatch - ₹2,999</div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+    <h2>Comments & Reviews</h2>
+    <div class="list-item">⭐ Great product! – John</div>
+    <div class="list-item">⭐ Fast delivery – Anita</div>
+    <textarea placeholder="Write your review..."></textarea>
+    <button>Submit Review</button>
+</section>
+
+<!-- CUSTOMER CARE -->
+<section id="support">
+    <h2>Customer Care</h2>
+    <p>Email: support@shop.com</p>
+    <p>Phone: +91 9876543210</p>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+    <h2>Report an Issue</h2>
+    <textarea placeholder="Describe your issue..."></textarea>
+    <button>Submit Report</button>
+</section>
+
+<!-- ABOUT US -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>We make online shopping easy,safe and enjoyable</p>
+</section>
+
+<script>
+    function show(id) {
+        document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+
+    // Registration Validation
+    function register() {
+        let name = document.getElementById("regName").value;
+        let email = document.getElementById("regEmail").value;
+        let pass = document.getElementById("regPass").value;
+
+        if (name == "" || email == "" || pass == "") {
+            document.getElementById("regMsg").innerHTML = "All fields required!";
+            document.getElementById("regMsg").style.color = "red";
+        } else {
+            document.getElementById("regMsg").innerHTML = "Registration Successful!";
+            document.getElementById("regMsg").style.color = "green";
+        }
+    }
+
+    // Login Validation
+    function login() {
+        let email = document.getElementById("logEmail").value;
+        let pass = document.getElementById("logPass").value;
+
+        if (email == "" || pass == "") {
+            document.getElementById("logMsg").innerHTML = "Enter email & password!";
+            document.getElementById("logMsg").style.color = "red";
+        } else {
+            document.getElementById("logMsg").innerHTML = "Login Successful!";
+            document.getElementById("logMsg").style.color = "green";
+        }
+    }
+</script>
+
+</body>
+</html>
